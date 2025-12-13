@@ -1,8 +1,9 @@
 import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
 import AppLayout from '@/layouts/app-layout';
 import { dashboard } from '@/routes';
-import { type BreadcrumbItem } from '@/types';
-import { Head } from '@inertiajs/react';
+import { SharedData, type BreadcrumbItem } from '@/types';
+import { Head, usePage } from '@inertiajs/react';
+import { useEcho, useEchoNotification } from '@laravel/echo-react';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -12,6 +13,20 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 export default function Dashboard() {
+    const { auth } = usePage<SharedData>().props;
+
+    const channel = `App.Models.User.${auth.user.id}`;
+
+    useEchoNotification(channel, () =>
+        console.log('user notification recieved using useEchoNotification'),
+    );
+
+    useEcho(
+        channel,
+        '.Illuminate\\Notifications\\Events\\BroadcastNotificationCreated',
+        () => console.log('user notification recieved using useEcho'),
+    );
+
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Dashboard" />

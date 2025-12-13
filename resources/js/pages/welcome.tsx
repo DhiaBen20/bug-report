@@ -7,7 +7,7 @@ export default function Welcome({
 }: {
     canRegister?: boolean;
 }) {
-    const { auth } = usePage<SharedData>().props;
+    const { auth } = usePage<SharedData>().props
 
     return (
         <>
